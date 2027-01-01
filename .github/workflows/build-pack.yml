@@ -1,0 +1,42 @@
+name: build-pack
+on:
+  workflow_dispatch:
+    inputs:
+      pack:
+        description: 'Pack name from packs/<name>.txt'
+        required: true
+        type: string
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo apt-get clean || true
+          df -h /
+      - name: Install elan + Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare workspace (${{ inputs.pack }})
+        env:
+          PACK: ${{ inputs.pack }}
+          SPARSE_FILE: slices/sparse_${{ inputs.pack }}.txt
+        run: bash scripts/setup_workspace.sh
+      - name: Build slice pack ${{ inputs.pack }}
+        run: bash scripts/build_slice.sh Slice
+      - name: Report
+        if: always()
+        run: |
+          df -h /; du -sh ws ws/.lake/packages/* 2>/dev/null || true
+          tail -n 30 build.log || true
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ inputs.pack }}
+          path: build.log
+          if-no-files-found: ignore
