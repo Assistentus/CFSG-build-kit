@@ -47,6 +47,8 @@ jobs:
           SPARSE_FILE: slices/sparse_${{ matrix.pack }}.txt
         run: bash scripts/setup_workspace.sh
       - name: Build slice pack ${{ matrix.pack }}
+        env:
+          LEAN_NUM_THREADS: 2
         run: bash scripts/build_slice.sh Slice
       - name: Report
         if: always()
