@@ -1,0 +1,7 @@
+CFSG.Alternating.Multipliers.Carmichael
+CFSG.Alternating.Multipliers.DoubleCoverSquares
+CFSG.Alternating.Multipliers.Main
+CFSG.Alternating.Multipliers.OddKernel
+CFSG.Alternating.Multipliers.Small
+CFSG.Alternating.Multipliers.Spin
+CFSG.Alternating.Multipliers.SpinCover

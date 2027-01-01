@@ -1,0 +1,14 @@
+CFSG.CharacterTheory.Wreathed.FourPointUnitaryRecognitionCore
+CFSG.CharacterTheory.Semidihedral.CyclicPairFrattini
+CFSG.CharacterTheory.Wreathed.CentralSL2.NonsplitCharacters
+CFSG.CharacterTheory.Wreathed.CentralSL2.NonsplitTorusWeyl
+CFSG.CharacterTheory.Semidihedral.GL2Recognition.ExactGL2RecognitionSupport
+CFSG.CharacterTheory.Wreathed.CentralSL2.ConjugacyBasics
+CFSG.CharacterTheory.Wreathed.CentralSL2.ConjugacyNonsplit
+CFSG.CharacterTheory.Wreathed.CentralSL2.ConjugacySplit
+CFSG.CharacterTheory.Wreathed.CentralSL2.ConjugacyUnipotent
+CFSG.CharacterTheory.Wreathed.CentralSL2.InvolutionMatrices
+CFSG.CharacterTheory.Wreathed.CentralSL2.ConjugacyExhaustive
+CFSG.CharacterTheory.KleinFourBlocks.LevelBlock
+CFSG.CharacterTheory.Wreathed.CentralSL2.ConjugacyClasses
+CFSG.CharacterTheory.Wreathed.CentralSL2.SemilinearInvolutions

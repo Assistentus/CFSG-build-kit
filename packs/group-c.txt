@@ -1,0 +1,2 @@
+CFSG.GroupTheory.GLnTwoSplitting.SpecialLinear
+CFSG.GroupTheory.GLnTwoSplitting.NoPerfectCover
