@@ -1,0 +1,4 @@
+CFSG.Dihedral.ASevenCyclingWords
+CFSG.Dihedral.ASevenOneCycleFixedKernel
+CFSG.Dihedral.GorensteinWalter.ASevenNormalizerCosetData
+CFSG.Dihedral.GorensteinWalter.ASevenNormalizerOddCore

@@ -1,0 +1,7 @@
+CFSG.Dihedral.ASevenOriginalFourgroupLabels
+CFSG.Dihedral.OriginalASevenSylowAlignment
+CFSG.Dihedral.OriginalCosetBounds
+CFSG.Dihedral.OriginalCosetInvolutions
+CFSG.Dihedral.OriginalCosetModel
+CFSG.Dihedral.OriginalCosetNormalizer
+CFSG.Dihedral.OriginalNormalizerFourgroup
