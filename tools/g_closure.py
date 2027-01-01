@@ -27,7 +27,7 @@ LIB_ROOTS = ("CFSG", "CFSGWithCertificates", "Certificates", "Comparator", "TauC
 IMP_RE = re.compile(r"^\s*(?:public\s+|private\s+)?import\s+([A-Za-z0-9_.']+)")
 CFSG_DEFAULT = "/mnt/data/q-reloc/cfsg-build"
 PANIC_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                             "slices", "panic_modules.txt")
+                             "slices", "restore_failed_modules.txt")
 
 
 def load_panic(path: str) -> set[str]:

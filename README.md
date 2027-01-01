@@ -8,13 +8,17 @@ Tooling and verified slices for working with the [AxiomMath CFSG formalization](
 - `tools/g_closure.py` — import-closure analyzer: given a workspace (or module list) and CFSG sources,
   computes the transitive import closure restricted to the CFSG libraries (`CFSG`, `Certificates`,
   `Comparator`, `TauCeti`, `Stacks`) and intersects it with a list of "problem" modules (default:
-  the 18 modules that make Lean's compiler panic during cache restore; see `slices/panic_modules.txt`).
-  This mirrors what `lean-eval`'s `fetch_dependency_caches.py` restores.
+  the modules that fail to restore from the published CFSG cache; see `slices/restore_failed_modules.txt`
+  (201 modules observed on the evaluation server for CFSG rev `b78a4e29`) and `slices/panic_modules.txt`
+  (18 modules that merely log non-fatal `ExplicitBoxing` panic lines while building from source).
+  The closure calculation mirrors what `lean-eval`'s `fetch_dependency_caches.py` restores.
 - `slices/` — manifests of verified module closures:
   - `five_transitive_modules.txt` / `five_transitive_files.txt` — 1801-module closure of
     `CFSG.Permutation.FiveTransitive` at CFSG rev `b78a4e29` (Lean v4.36.0);
   - `five_transitive_sparse.txt` — sparse-checkout patterns for that closure;
-  - `panic_modules.txt` — the 18 modules that trigger the `ExplicitBoxing` panic when rebuilt.
+  - `restore_failed_modules.txt` — 201 modules reported `target is out-of-date and needs to be rebuilt`
+    during server restore on 2026-12-26 (all directly import `TauCeti`);
+  - `panic_modules.txt` — the 18 modules that print non-fatal `ExplicitBoxing` panic lines when rebuilt.
 - `scripts/setup_workspace.sh` — creates a pinned Lean workspace (v4.36.0, mathlib `fc4f59e5`,
   TauCeti `d91980bd`, CFSG `b78a4e29`) with sparse CFSG sources; fits a GitHub-hosted runner disk.
 - `scripts/build_slice.sh` — builds a CFSG module/slice from source (with mathlib cache restore).
@@ -22,7 +26,7 @@ Tooling and verified slices for working with the [AxiomMath CFSG formalization](
 - `lean/SpreadDerivedAbelian.lean` — verified structural lemmas for finite groups whose nontrivial
   quotients are cyclic (used when reducing the spread theorem's WallB3).
 - `docs/BUILD_NOTES.md` — practical notes: cache-restore pitfalls, non-fatal compiler panics,
-  trace-hash mismatches observed between the published CFSG cache and restored TauCeti artifacts.
+  and missing input-hash entries in the published CFSG cache.
 
 ## Quick start
 

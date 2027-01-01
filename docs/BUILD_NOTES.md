@@ -22,11 +22,19 @@ and `fetch_dependency_caches.py --restore`, most CFSG artifacts restore from
 `https://cfsg-downloads.axiommath.workers.dev/lake`, but some modules fail because Lake's computed input
 hash has no entry in the published outputs mapping.
 
-Observed correlation: all failing modules directly import `TauCeti.*` (200/201 on the recorded run),
-while many CFSG modules importing only `Mathlib`/`CFSG` restore fine. This points to a trace-hash
-mismatch between the TauCeti artifacts restored by the public TauCeti cache and the TauCeti build the
-CFSG cache was produced against. `tools/g_closure.py` can be used to inspect which modules of a
-submission fall into the risky closure.
+Observed on the evaluation server (2026-12-26): 201 CFSG modules end with
+`error: target is out-of-date and needs to be rebuilt`; the list is in
+`slices/restore_failed_modules.txt`. All 201 directly import some `TauCeti.*` module (there are 2,264
+direct TauCeti importers in the tree; the other direct importers restore). Reproducing locally with
+the full TauCeti cache restored still yields the same result for these modules (Lake computes an input
+hash such as `fada306e777b7696` for `CFSG.LieType.RootSystem.Basic` that is absent from the 230,510-entry
+CFSG revision mapping). `tools/g_closure.py` can be used to inspect whether a submission's import
+closure intersects this set.
+
+A separate local gotcha: Lake 5.0 (Lean v4.36.0) reads/writes its default cache under `~/.cache/lake`
+(`outputs/<pkg>/<hash>.json`). If mappings were downloaded into a toolchain-local cache or another
+`LAKE_CACHE_DIR`, restore reports `out-of-date` for every uncached module even though the mapping exists.
+Ensure the mappings sit in the cache directory Lake actually uses (or set `LAKE_CACHE_DIR` consistently).
 
 ## 3. Reproducible workaround for local work: build slices from source
 
