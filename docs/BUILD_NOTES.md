@@ -31,6 +31,13 @@ hash such as `fada306e777b7696` for `CFSG.LieType.RootSystem.Basic` that is abse
 CFSG revision mapping). `tools/g_closure.py` can be used to inspect whether a submission's import
 closure intersects this set.
 
+Likely cause: the CFSG cache for rev `b78a4e29` was produced (at least partly) with artifacts from the
+previous TauCeti pin `1f9b4414` (parent commit `965a0775e8`), while the `b78a4e29` manifest pins TauCeti
+`d91980bd`. Of the 196 TauCeti modules imported by the 201 failed CFSG modules, 163 have different source
+between the two pins (26 unchanged, 7 absent in the old pin), so their Lake trace hashes differ and the
+cached CFSG hashes no longer match. Building CFSG slices directly from source (this repo) sidesteps the
+stale cache entirely.
+
 A separate local gotcha: Lake 5.0 (Lean v4.36.0) reads/writes its default cache under `~/.cache/lake`
 (`outputs/<pkg>/<hash>.json`). If mappings were downloaded into a toolchain-local cache or another
 `LAKE_CACHE_DIR`, restore reports `out-of-date` for every uncached module even though the mapping exists.
