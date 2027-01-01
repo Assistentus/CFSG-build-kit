@@ -32,3 +32,11 @@ All 11 targets of `dihedral-b` were built locally under Lean v4.36.0 / CFSG `b78
 `OriginalNormalizerFourgroup`): 18,751 build jobs, `rc=0`, 11/11 `.olean` present, ~32 minutes.
 Used `LEAN_NUM_THREADS=1` in a scope `MemoryMax=24G / MemorySwapMax=40G` with a 32 GB disk swap file
 (`/mnt/data/q-swap.img`) to absorb the memory peak (up to ~7.6 GB swapped) without OOM.
+
+## restore-gap: all 201 cache-missing modules built from source (2027-01-01)
+
+Pack `restore-gap` (201 targets, 3147-module closure): locally **201/201** `.olean` under
+Lean v4.36.0, peak ~10 GB RAM, no OOM (198 from a thin workspace, 3 rebuilt from the CFSG root
+because of the `#load_decls` cwd gotcha, see `docs/BUILD_NOTES.md` §8).
+With this, every module of CFSG is obtainable under the server pin: the rest from the
+published cache, these 201 from source.
