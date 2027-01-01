@@ -1,0 +1,13 @@
+/lakefile.toml
+/lake-manifest.json
+/lean-toolchain
+/CFSG.lean
+/Certificates.lean
+/CFSG/Combinatorics/QuadrangleGraph.lean
+/CFSG/Evidence/TimmesfeldAGLInputs.lean
+/CFSG/Foundations/DecideEnum.lean
+/CFSG/Goldschmidt/Steps/G2Cyc.lean
+/CFSG/NumberTheory/OddPowAddSubOne.lean
+/CFSG/Perm/CentralizerOrbit.lean
+/CFSG/YardstoneContract.lean
+/Comparator/Challenge.lean

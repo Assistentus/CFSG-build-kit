@@ -1,0 +1,8 @@
+CFSG.Combinatorics.QuadrangleGraph
+CFSG.Evidence.TimmesfeldAGLInputs
+CFSG.Foundations.DecideEnum
+CFSG.Goldschmidt.Steps.G2Cyc
+CFSG.NumberTheory.OddPowAddSubOne
+CFSG.Perm.CentralizerOrbit
+CFSG.YardstoneContract
+Comparator.Challenge
