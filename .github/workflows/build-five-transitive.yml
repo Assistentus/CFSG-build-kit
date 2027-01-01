@@ -1,0 +1,38 @@
+name: build-five-transitive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * *'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo apt-get clean || true
+          df -h /
+      - name: Install elan + Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare workspace (pinned v4.36, sparse CFSG closure)
+        run: bash scripts/setup_workspace.sh
+      - name: Build FiveTransitive slice from source
+        run: bash scripts/build_slice.sh CFSG.Permutation.FiveTransitive
+      - name: Report
+        if: always()
+        run: |
+          df -h /; du -sh ws ws/.lake/packages/* 2>/dev/null || true
+          tail -n 30 build.log || true
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-five-transitive
+          path: build.log
+          if-no-files-found: ignore

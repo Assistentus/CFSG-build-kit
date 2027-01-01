@@ -1,0 +1,11 @@
+name: smoke
+on: [workflow_dispatch, push]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show environment
+        run: |
+          uname -a; nproc; free -h; df -h /
+          python3 -m pytest tests/test_g_closure.py -q || (pip install pytest -q && python3 -m pytest tests/test_g_closure.py -q)
