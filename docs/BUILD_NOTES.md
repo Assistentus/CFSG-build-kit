@@ -72,3 +72,31 @@ Failure manifests as `Building <Module> / error: target is out-of-date and needs
   A sparse checkout that contains only `.lean` files fails with
   `no such file or directory` or `bad import`. The per-pack `slices/sparse_<pack>.txt` lists in this
   repository include all files referenced by `include_str` and `#kc*` commands of the pack closure.
+
+
+## 6. Runner memory limit on heavy Dihedral modules (GitHub standard runner)
+
+The standard GitHub-hosted `ubuntu-latest` runner (16 GB RAM) cannot build some
+`CFSG.Dihedral.*` modules from source: after `CFSG.Dihedral.GorensteinWalter.ASevenNormalizerCosetData`
+is built (exposes `decide`/`decide +kernel` over `alternatingGroup (Fin 7)`), compiling the next
+target in these groups terminates the runner with a shutdown signal (exit 143), reproducibly
+with `LEAN_NUM_THREADS=1` and `2`:
+
+- `CFSG.Dihedral.GorensteinWalter.ASevenNormalizerOddCore`
+- `CFSG.Dihedral.OriginalCosetModel` and its 6 dependents (`OriginalASevenSylowAlignment`,
+  `OriginalCosetBounds`, `OriginalCosetInvolutions`, `OriginalCosetNormalizer`,
+  `OriginalNormalizerFourgroup`, `ASevenOriginalFourgroupLabels`)
+- subsets containing `ASevenCyclingWords`/`ASevenOneCycleFixedKernel` on top of `ASevenNormalizerCosetData`
+
+The non-heavy part of the `Dihedral` slice (`dihedral-a`, 108 targets, 998-module closure) builds
+successfully on the runner. The heavy subset (`dihedral-b*`, 7–11 targets) needs a runner with
+more than 16 GB RAM (or a cache) and is excluded from the standard-runner matrix.
+
+## 7. Status snapshot (2026-12-31 / 2027-01-01)
+
+- Confirmed successful from-source builds on Lean v4.36.0 / CFSG `b78a4e29`:
+  21 of the 22 original packs (`five-transitive`, `feit-thompson`, `group-c`, `char-b`,
+  `char-a`, `classical-a`, `linear-a`, `group-a`, `group-b`, `alternating`, `perm-extra`,
+  `third-party`, `blueprint`, `extra-01`, `extra-02`, `leaf-01`..`leaf-06`), plus the non-heavy
+  `dihedral-a` subset (108 targets) and local `CFSG.Permutation.FiveTransitive` (11511 jobs,
+  1798/1798 oleans, axioms clean).
