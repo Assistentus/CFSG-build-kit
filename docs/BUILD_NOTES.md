@@ -58,3 +58,17 @@ bash /path/to/lean-eval/scripts/fetch_dependency_caches.sh --restore .
 ```
 
 Failure manifests as `Building <Module> / error: target is out-of-date and needs to be rebuilt`.
+
+
+## 5. Sparse checkouts must include non-Lean data files and `public meta import` edges
+
+- Import headers in CFSG use `public meta import`, `meta import`, etc.; a parser that only matches
+  `import`/`public import` misses dependencies such as `CFSG.Certificates.Kernel.Common.DataRoot`
+  and `NatTree` (which in turn causes `bad import` errors in `Harness`/`Repo`). `tools/g_closure.py`
+  now handles all `public|private|meta` prefixes.
+- Many modules embed data through `include_str "Data"/"file"` (e.g. `CFSG/Blueprint/NativeSporadic.lean`)
+  or load it at elaboration time via `#kc_repo ... "path"` (e.g.
+  `CFSG/Permutation/FinPackAll6.lean` reads `CFSG/Permutation/data/finpack_all6.txt`).
+  A sparse checkout that contains only `.lean` files fails with
+  `no such file or directory` or `bad import`. The per-pack `slices/sparse_<pack>.txt` lists in this
+  repository include all files referenced by `include_str` and `#kc*` commands of the pack closure.
