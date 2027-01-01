@@ -24,7 +24,7 @@ import argparse, json, os, re, sys
 from collections import deque
 
 LIB_ROOTS = ("CFSG", "CFSGWithCertificates", "Certificates", "Comparator", "TauCeti", "Stacks")
-IMP_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+([A-Za-z0-9_.']+)")
+IMP_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.']+)")
 CFSG_DEFAULT = "/mnt/data/q-reloc/cfsg-build"
 PANIC_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                              "slices", "restore_failed_modules.txt")

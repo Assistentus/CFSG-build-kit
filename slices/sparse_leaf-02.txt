@@ -664,7 +664,6 @@
 /CFSG/LocalAnalysis/StandardType/GGTorusMaxSemiExtra.lean
 /CFSG/LocalAnalysis/StandardType/GGTorusMaxSieveDefs.lean
 /CFSG/LocalAnalysis/StandardType/GGTriD4LineModel.lean
-/CFSG/LocalAnalysis/StandardType/GGTwA5ThreeDescentC.lean
 /CFSG/LocalAnalysis/StandardType/GGTwE6DeltaThreeReflCore.lean
 /CFSG/LocalAnalysis/StandardType/GGTwE6SCFourWeylData.lean
 /CFSG/LocalAnalysis/StandardType/GGTwE6SCFourWeylEntries.lean

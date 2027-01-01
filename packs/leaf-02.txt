@@ -659,7 +659,6 @@ CFSG.LocalAnalysis.StandardType.GGTorusMaxOrbitCore
 CFSG.LocalAnalysis.StandardType.GGTorusMaxSemiExtra
 CFSG.LocalAnalysis.StandardType.GGTorusMaxSieveDefs
 CFSG.LocalAnalysis.StandardType.GGTriD4LineModel
-CFSG.LocalAnalysis.StandardType.GGTwA5ThreeDescentC
 CFSG.LocalAnalysis.StandardType.GGTwE6DeltaThreeReflCore
 CFSG.LocalAnalysis.StandardType.GGTwE6SCFourWeylData
 CFSG.LocalAnalysis.StandardType.GGTwE6SCFourWeylEntries

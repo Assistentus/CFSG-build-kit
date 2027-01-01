@@ -603,6 +603,7 @@
 /CFSG/ThirdParty/QiuzhenCFSG/Glauberman/DicksonUnipotent.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/A7SylowCentralizer.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenCubeEqOneOfPowNine.lean
+/CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenDistinctInvertedConjugate.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenFixedCyclicFiveCertificate.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenFixedCyclicSevenCertificate.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenFixedCyclicThreeCertificate.lean
