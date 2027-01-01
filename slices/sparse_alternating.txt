@@ -2458,3 +2458,6 @@
 /CFSG/Blueprint/Data/SuzG1-f3r64B0.m2
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m1
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m2
+/Certificates/Kernel/Misc/Coset/XCar3A/data/XCar3.act
+/Certificates/Kernel/Misc/Coset/XCar4A/data/XCar4.act
+/Certificates/Kernel/Misc/Coset/XCar5A/data/XCar5.act

@@ -559,3 +559,5 @@
 /CFSG/Blueprint/Data/SuzG1-f3r64B0.m2
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m1
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m2
+/CFSG/Permutation/data/finpack_all6.txt
+/CFSG/Permutation/data/finpack_even6.txt
