@@ -124,7 +124,6 @@ CFSG.ClassicalGroups.Orthogonal.LineStabilizer
 CFSG.ClassicalGroups.Unitary.SUnThreeLocalTorus
 CFSG.ClassicalGroups.Alternating.BinaryPointFix
 CFSG.ClassicalGroups.SpecialLinear.TransvectionConjugacy
-CFSG.ClassicalGroups.Symplectic.PSp45.PresData
 CFSG.ClassicalGroups.Symplectic.ProjectivePerfect
 CFSG.ClassicalGroups.QuadraticInvolutionCentralizer
 CFSG.ClassicalGroups.Symplectic.Simple
@@ -189,7 +188,6 @@ CFSG.ClassicalGroups.UnitaryFlag.HyperbolicWeyl
 CFSG.ClassicalGroups.UnitaryFlag.OrderSylow
 CFSG.ClassicalGroups.Orthogonal.RootGroupStabilizer
 CFSG.ClassicalGroups.Orthogonal.FiveDimensionalLocalModel
-CFSG.ClassicalGroups.Symplectic.PSp45.Pres
 CFSG.ClassicalGroups.Orthogonal.OmegaSiegelMinusThreeRootSub
 CFSG.ClassicalGroups.Alternating.PointRadicalFixed
 CFSG.ClassicalGroups.Orthogonal.MinusCongr
@@ -349,8 +347,6 @@ CFSG.ClassicalGroups.Alternating.I4SpQuad
 CFSG.ClassicalGroups.Orthogonal.OmegaSiegelIrred
 CFSG.ClassicalGroups.Orthogonal.OmegaMinusType
 CFSG.ClassicalGroups.Orthogonal.OmegaMinusFour
-CFSG.ClassicalGroups.Symplectic.PSp45.Model
-CFSG.ClassicalGroups.Symplectic.PSp45.Generation
 CFSG.ClassicalGroups.Orthogonal.SiegelI4CoplSetup
 CFSG.ClassicalGroups.Orthogonal.Omega7ThreeLocalK6rWeightThree
 CFSG.ClassicalGroups.Orthogonal.OmegaPlusSix
@@ -366,7 +362,6 @@ CFSG.ClassicalGroups.UnitaryFlag.StatedBridge
 CFSG.ClassicalGroups.Orthogonal.Omega7ThreeLocalK7Norm
 CFSG.ClassicalGroups.UnitaryFlag.NaturalModulePerp
 CFSG.ClassicalGroups.Orthogonal.Omega7ThreeLocalK7Cent
-CFSG.ClassicalGroups.Symplectic.PSp45.Recognition
 CFSG.ClassicalGroups.SpecialLinear.QuasisimpleCover
 CFSG.ClassicalGroups.UnitaryFlag.PointSylow
 CFSG.ClassicalGroups.UnitaryFlag.SU3OddOrderEigen

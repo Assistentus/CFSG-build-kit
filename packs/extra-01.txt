@@ -4,17 +4,4 @@ CFSG.LargeExtraspecial.S4SevenInput
 CFSG.Quasithin.SteinbergBMQuasisimpleCenterlessImage
 CFSG.Quasithin.SteinbergCDRankOneLeviOddCyclic
 CFSG.RankThree.SteinbergR3EOrdinaryCoprimeCyclic
-CFSG.Sporadic.Co1
-CFSG.Sporadic.Co1Base
-CFSG.Sporadic.Co2
-CFSG.Sporadic.Co2HeavyInputs
-CFSG.Sporadic.Co2Inv
-CFSG.Sporadic.Co2InvCheckInputs
 CFSG.Sporadic.Co2InvData
-CFSG.Sporadic.Co2M22Inputs
-CFSG.Sporadic.Co3
-CFSG.Sporadic.Fi22
-CFSG.Sporadic.Fi23
-CFSG.Sporadic.He
-CFSG.Sporadic.ON
-CFSG.Sporadic.Suz

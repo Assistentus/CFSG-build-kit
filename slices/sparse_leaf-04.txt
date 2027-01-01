@@ -887,7 +887,6 @@
 /Certificates/Data/ExactGen/U35Text.lean
 /Certificates/Data/FF81P51Data.lean
 /Certificates/Data/Fi22TwistData.lean
-/Certificates/Data/Fi24Rank/Fi22Data.lean
 /Certificates/Data/Fi24Rank/KData.lean
 /Certificates/Data/FoxCodes.lean
 /Certificates/Data/FzBU.lean
@@ -1091,7 +1090,6 @@
 /Certificates/Data/M13L33Rels.lean
 /Certificates/Data/McLFiveTables.lean
 /Certificates/Data/NPL587.lean
-/Certificates/Data/NT44Model/Inputs.lean
 /Certificates/Data/O8p2NoDatum.lean
 /Certificates/Data/ONanCMRels.lean
 /Certificates/Data/ONanF2Model.lean

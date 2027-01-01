@@ -56,9 +56,7 @@ CFSG.GroupTheory.QuasisimpleTwoQuotient
 CFSG.GroupTheory.TwoQuotientSY
 CFSG.GroupTheory.McBrideGomiStatement
 CFSG.GroupTheory.WeirSylow.CrossRankForms
-CFSG.GroupTheory.SylowIntersectionControl.GomiChevExcU33Data
 CFSG.GroupTheory.NatL2SectionIrreducible
-CFSG.GroupTheory.SylowIntersectionControl.GomiChevExcU33Cent
 CFSG.GroupTheory.NatL2SectionCentralizer
 CFSG.GroupTheory.GroupAction.PerfectCommuting
 CFSG.GroupTheory.AschbacherBlockMap

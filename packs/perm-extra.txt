@@ -18,17 +18,13 @@ CFSG.Permutation.BurnsideSchur.SeparatingSubgroup
 CFSG.Permutation.DeletionChart
 CFSG.Permutation.Embedding
 CFSG.Permutation.FinPack
-CFSG.Permutation.FinPack64
-CFSG.Permutation.FinPackAll6
 CFSG.Permutation.FinPackComm
 CFSG.Permutation.FinPackCount
 CFSG.Permutation.FinPackDec
-CFSG.Permutation.FinPackEven6
 CFSG.Permutation.FinPackF2
 CFSG.Permutation.FinPackInv
 CFSG.Permutation.FinPackList
 CFSG.Permutation.FinPackOrb
-CFSG.Permutation.FinPackPair6
 CFSG.Permutation.FinPackPow
 CFSG.Permutation.FinPackSignCount
 CFSG.Permutation.FinPackVec

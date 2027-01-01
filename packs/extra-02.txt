@@ -25,8 +25,6 @@ CFSG.LieType.SteinbergBRUnitaryPlaneQuotient
 CFSG.LieType.SteinbergBRUnitaryThreePerfect
 CFSG.LieType.TitsSimplicity
 CFSG.LocalAnalysis.SteinbergBVGL3NaturalSelfExtension
-CFSG.LocalAnalysis.SteinbergCCDempwolffModelCertificate18005Inputs
-CFSG.LocalAnalysis.SteinbergCCHSChecksCertificate18010Inputs
 CFSG.LocalAnalysis.SteinbergCCHyperplaneTournament
 CFSG.LocalAnalysis.SteinbergCCOddSuborbitPairing
 CFSG.LocalAnalysis.SteinbergCDEvenOrderFourTools
@@ -67,6 +65,4 @@ CFSG.RankThree.SteinbergR3ELinearPointwiseAutomorphisms
 CFSG.RankThree.SteinbergR3ELinearTwoFieldDescent
 CFSG.RankThree.SteinbergR3EOrdinaryECrossPrimeParts
 CFSG.RankThree.SteinbergR3ESU4PointwiseRigidity
-CFSG.Sporadic.HNBase
-CFSG.Sporadic.J4Base
 CFSG.Sporadic.M23

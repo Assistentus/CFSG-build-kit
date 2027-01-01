@@ -882,7 +882,6 @@ Certificates.Data.ExactGen.PSp45Text
 Certificates.Data.ExactGen.U35Text
 Certificates.Data.FF81P51Data
 Certificates.Data.Fi22TwistData
-Certificates.Data.Fi24Rank.Fi22Data
 Certificates.Data.Fi24Rank.KData
 Certificates.Data.FoxCodes
 Certificates.Data.FzBU
@@ -1086,7 +1085,6 @@ Certificates.Data.M12NoConfig
 Certificates.Data.M13L33Rels
 Certificates.Data.McLFiveTables
 Certificates.Data.NPL587
-Certificates.Data.NT44Model.Inputs
 Certificates.Data.O8p2NoDatum
 Certificates.Data.ONanCMRels
 Certificates.Data.ONanF2Model
