@@ -28,7 +28,7 @@ jobs:
         run: bash scripts/setup_workspace.sh
       - name: Build slice pack ${{ inputs.pack }}
         env:
-          LEAN_NUM_THREADS: 2
+          LEAN_NUM_THREADS: 1
         run: bash scripts/build_slice.sh Slice
       - name: Report
         if: always()
