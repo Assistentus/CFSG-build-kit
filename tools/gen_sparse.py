@@ -46,6 +46,20 @@ def main() -> int:
                if l.strip() and not l.startswith("#")]
     graph = g_closure.load_graph(a.cfsg_root)
     mods, _ = g_closure.closure(targets, graph)
+    # Библиотеки с precompileModules=true (globs) Lake собирает целиком: если замыкание задевает
+    # хотя бы один их модуль — в sparse checkout должно попасть всё globs-множество (иначе
+    # «Running <lib> … no such file or directory» на чужом модуле библиотеки).
+    import tomllib
+    with open(os.path.join(a.cfsg_root, "lakefile.toml"), "rb") as f:
+        lakefile = tomllib.load(f)
+    for lib in lakefile.get("lean_lib", []):
+        if not lib.get("precompileModules"):
+            continue
+        globs = lib.get("globs", [lib["name"]])
+        def in_glob(m):  # glob "X" = сам модуль; "X.**" / "X.*" = с точкой-префиксом
+            return any(m == x or m.startswith(x + ".") for x in globs)
+        if any(in_glob(m) for m in mods):
+            mods |= {m for m in graph if in_glob(m)}
     lines = ["/lakefile.toml", "/lake-manifest.json", "/lean-toolchain"]
     for d in sorted(os.listdir(a.cfsg_root)):
         if d.endswith(".lean"):
