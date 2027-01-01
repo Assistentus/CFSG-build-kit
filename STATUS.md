@@ -22,3 +22,13 @@ Verified 2026-12-31/2027-01-01 on Lean v4.36.0 (CFSG `b78a4e29`, mathlib `fc4f59
 Published CFSG cache b78a has 201 modules missing input-hash entries (all directly import
 `TauCeti.*`); likely built with old TauCeti `1f9b4414` traces while manifest pins `d91980bd`
 (163/196 imported TauCeti modules differ). Documented in `docs/BUILD_NOTES.md` §2–3.
+
+## Local completion of the heavy Dihedral subset (2027-01-01)
+
+All 11 targets of `dihedral-b` were built locally under Lean v4.36.0 / CFSG `b78a4e29`
+(`ASevenCyclingWords`, `ASevenOneCycleFixedKernel`, `ASevenOriginalFourgroupLabels`,
+`ASevenNormalizerCosetData`, `ASevenNormalizerOddCore`, `OriginalASevenSylowAlignment`,
+`OriginalCosetBounds`, `OriginalCosetInvolutions`, `OriginalCosetModel`, `OriginalCosetNormalizer`,
+`OriginalNormalizerFourgroup`): 18,751 build jobs, `rc=0`, 11/11 `.olean` present, ~32 minutes.
+Used `LEAN_NUM_THREADS=1` in a scope `MemoryMax=24G / MemorySwapMax=40G` with a 32 GB disk swap file
+(`/mnt/data/q-swap.img`) to absorb the memory peak (up to ~7.6 GB swapped) without OOM.

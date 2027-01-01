@@ -89,8 +89,14 @@ with `LEAN_NUM_THREADS=1` and `2`:
 - subsets containing `ASevenCyclingWords`/`ASevenOneCycleFixedKernel` on top of `ASevenNormalizerCosetData`
 
 The non-heavy part of the `Dihedral` slice (`dihedral-a`, 108 targets, 998-module closure) builds
-successfully on the runner. The heavy subset (`dihedral-b*`, 7–11 targets) needs a runner with
-more than 16 GB RAM (or a cache) and is excluded from the standard-runner matrix.
+successfully on the runner. The heavy subset (`dihedral-b*`, 7–11 targets) needs more than 16 GB RAM
+(or a cache) and is excluded from the standard-runner matrix.
+
+**Local workaround (verified 2027-01-01):** on a 30 GB machine, a 32 GB disk swap file
+(`fallocate`+`mkswap`+`swapon`) plus a systemd scope with `MemoryMax=24G`, `MemorySwapMax=40G`,
+`LEAN_NUM_THREADS=1` built all 11 heavy `dihedral-b` targets under Lean v4.36.0 in ~32 minutes
+(18,751 build jobs; 11/11 `.olean` present; `rc=0`). The disk swap absorbed the memory spike
+(up to ~7.6 GB swapped) without OOM.
 
 ## 7. Status snapshot (2026-12-31 / 2027-01-01)
 
