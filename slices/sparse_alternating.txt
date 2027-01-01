@@ -43,8 +43,11 @@
 /CFSG/Certificates/Kernel/Bounds/Hdr.lean
 /CFSG/Certificates/Kernel/Bounds/Load.lean
 /CFSG/Certificates/Kernel/Bounds/LoadRoot.lean
+/CFSG/Certificates/Kernel/Common/AddThm.lean
+/CFSG/Certificates/Kernel/Common/DataRoot.lean
 /CFSG/Certificates/Kernel/Common/Harness.lean
 /CFSG/Certificates/Kernel/Common/JsonGz.lean
+/CFSG/Certificates/Kernel/Common/NatTree.lean
 /CFSG/Certificates/Kernel/Common/Repo.lean
 /CFSG/Certificates/Kernel/Common/Tab.lean
 /CFSG/Certificates/Kernel/CosetBounds.lean

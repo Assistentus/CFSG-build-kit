@@ -19,8 +19,11 @@
 /CFSG/Blueprint/NativeSporadicData/BRows2.lean
 /CFSG/CGT/PushingUp/Defs.lean
 /CFSG/CGT/PushingUpLit/CGT6/EmbAltStab.lean
+/CFSG/Certificates/Kernel/Common/AddThm.lean
+/CFSG/Certificates/Kernel/Common/DataRoot.lean
 /CFSG/Certificates/Kernel/Common/Harness.lean
 /CFSG/Certificates/Kernel/Common/Loop.lean
+/CFSG/Certificates/Kernel/Common/NatTree.lean
 /CFSG/Certificates/Kernel/Common/Repo.lean
 /CFSG/Certificates/Kernel/Enum/Defs.lean
 /CFSG/Certificates/Kernel/Spor/PCountSound.lean
