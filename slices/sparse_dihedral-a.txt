@@ -3,7 +3,6 @@
 /lean-toolchain
 /CFSG.lean
 /Certificates.lean
-/CFSG/Adapters/QiuzhenLegacy/Compat/G7/ASeven.lean
 /CFSG/Assembly/Defs.lean
 /CFSG/Assembly/DichotomyDefs.lean
 /CFSG/Assembly/GL83HalfSplitSection16.lean
@@ -15,9 +14,6 @@
 /CFSG/Blueprint/NativeSporadic.lean
 /CFSG/Blueprint/NativeSporadicData/BRows1.lean
 /CFSG/Blueprint/NativeSporadicData/BRows2.lean
-/CFSG/Dihedral/ASevenCyclingWords.lean
-/CFSG/Dihedral/ASevenOneCycleFixedKernel.lean
-/CFSG/Dihedral/ASevenOriginalFourgroupLabels.lean
 /CFSG/Dihedral/BlueprintDefs.lean
 /CFSG/Dihedral/BrauerSuzuki/Helpers.lean
 /CFSG/Dihedral/CyclingNormalizerBridge.lean
@@ -100,8 +96,6 @@
 /CFSG/Dihedral/GorensteinWalter/ASevenFourgroupFullAction.lean
 /CFSG/Dihedral/GorensteinWalter/ASevenFourgroupFullActionInputs.lean
 /CFSG/Dihedral/GorensteinWalter/ASevenInvariantOddPSubgroupCertificateDefs.lean
-/CFSG/Dihedral/GorensteinWalter/ASevenNormalizerCosetData.lean
-/CFSG/Dihedral/GorensteinWalter/ASevenNormalizerOddCore.lean
 /CFSG/Dihedral/GorensteinWalter/ASevenRotationThreeCycle.lean
 /CFSG/Dihedral/GorensteinWalter/ExternalSimpleAdapter.lean
 /CFSG/Dihedral/GorensteinWalter/FieldTransport.lean
@@ -113,17 +107,11 @@
 /CFSG/Dihedral/GorensteinWalter/Support.lean
 /CFSG/Dihedral/NormalizerSylowLifting.lean
 /CFSG/Dihedral/OrderTwentyFourCoordinates.lean
-/CFSG/Dihedral/OriginalASevenSylowAlignment.lean
 /CFSG/Dihedral/OriginalCentralizerOddCore.lean
 /CFSG/Dihedral/OriginalCharacterKernelBounds.lean
-/CFSG/Dihedral/OriginalCosetBounds.lean
-/CFSG/Dihedral/OriginalCosetInvolutions.lean
-/CFSG/Dihedral/OriginalCosetModel.lean
-/CFSG/Dihedral/OriginalCosetNormalizer.lean
 /CFSG/Dihedral/OriginalCosetSetup.lean
 /CFSG/Dihedral/OriginalFourgroupsGeneral.lean
 /CFSG/Dihedral/OriginalInvolutions.lean
-/CFSG/Dihedral/OriginalNormalizerFourgroup.lean
 /CFSG/Dihedral/OriginalOddCore.lean
 /CFSG/Dihedral/OriginalPresentation.lean
 /CFSG/Dihedral/OriginalPrimeNormalizerBasics.lean
@@ -141,11 +129,9 @@
 /CFSG/Foundations/MaxCardThompson.lean
 /CFSG/Foundations/MaxOrderThompsonDefs.lean
 /CFSG/GH74/GLS/IVK/L2/TorusMatrices.lean
-/CFSG/GroupTheory/CentralizerMap.lean
 /CFSG/GroupTheory/ElementaryAbelianTransport.lean
 /CFSG/GroupTheory/Fitting/CharacteristicP.lean
 /CFSG/GroupTheory/Fitting/WholeGroupConstruction.lean
-/CFSG/GroupTheory/FixedCosetCard.lean
 /CFSG/GroupTheory/GroupAction/FixedPointTransport.lean
 /CFSG/GroupTheory/PCore/CharacteristicQuotient.lean
 /CFSG/GroupTheory/PCore/CommutingBalance.lean
@@ -610,7 +596,6 @@
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenInvariantOddPSubgroupCentralized.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenInvariantOddPSubgroupCertificateDefs.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenInvolutionCentralizerOddPart.lean
-/CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenInvolutionCentralizerThreeCycle.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenInvolutionCount.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenNoOrderNineNormalizedCertificate.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/ASevenOrderThreeCentralizerCard.lean
@@ -621,7 +606,6 @@
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/CPrime.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/CentralizerNormalizerConjugateMap.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/Classification.lean
-/CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/CyclicOrderThreeAutomorphism.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/CyclicSylow.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/Defs.lean
 /CFSG/ThirdParty/QiuzhenCFSG/GorensteinWalter/DihedralAut.lean

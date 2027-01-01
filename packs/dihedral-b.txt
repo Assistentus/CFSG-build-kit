@@ -1,0 +1,11 @@
+CFSG.Dihedral.ASevenCyclingWords
+CFSG.Dihedral.ASevenOneCycleFixedKernel
+CFSG.Dihedral.ASevenOriginalFourgroupLabels
+CFSG.Dihedral.GorensteinWalter.ASevenNormalizerCosetData
+CFSG.Dihedral.GorensteinWalter.ASevenNormalizerOddCore
+CFSG.Dihedral.OriginalASevenSylowAlignment
+CFSG.Dihedral.OriginalCosetBounds
+CFSG.Dihedral.OriginalCosetInvolutions
+CFSG.Dihedral.OriginalCosetModel
+CFSG.Dihedral.OriginalCosetNormalizer
+CFSG.Dihedral.OriginalNormalizerFourgroup
