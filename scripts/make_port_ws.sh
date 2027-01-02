@@ -6,6 +6,9 @@
 # Локальный воркспейс проверки CFSG-порта: то же дерево, что на сервере (Submission, Challenge,
 # ChallengeDeps, настоящий Comparator.Solution из CFSG), пакеты профиля v4.36.0 — симлинками.
 set -euo pipefail
+usage() { sed -n '2,/^set -euo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; }
+case "${1:-}" in -h|--help) usage; exit 0;; "") usage >&2; exit 2;; esac
+[ $# -eq 7 ] || { echo "нужно 7 аргументов, получено $#; см. --help" >&2; exit 2; }
 T="$1" WS="$2" PK="$3" PORT="$4" CH="$5" CFSG="$6" MAN="$7"
 [ -f "$MAN" ] || { echo "нет манифеста $MAN" >&2; exit 2; }
 mkdir -p "$WS/.lake/packages" "$WS/Comparator"

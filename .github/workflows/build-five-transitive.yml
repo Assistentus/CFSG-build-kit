@@ -3,8 +3,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'packs/**'
+      - 'slices/**'
+      - 'scripts/setup_workspace.sh'
+      - 'scripts/build_slice.sh'
+      - 'lakefile.toml'
+      - 'manifests/**'
+      - '.github/workflows/build-*.yml'
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 3 * * 1'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,26 +21,36 @@ jobs:
       - uses: actions/checkout@v4
       - name: Free disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolchain/CodeQL /usr/local/share/boost || true
           sudo apt-get clean || true
           df -h /
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-leanprover--lean4---v4.36.0
       - name: Install elan + Lean 4.36.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Prepare workspace (pinned v4.36, sparse CFSG closure)
+        env:
+          PACK: five-transitive
+          SPARSE_FILE: slices/sparse_five-transitive.txt
         run: bash scripts/setup_workspace.sh
       - name: Build FiveTransitive slice from source
-        run: bash scripts/build_slice.sh CFSG.Permutation.FiveTransitive
+        env:
+          PACK: five-transitive
+        run: bash scripts/build_slice.sh Slice
       - name: Report
         if: always()
         run: |
           df -h /; du -sh ws ws/.lake/packages/* 2>/dev/null || true
-          tail -n 30 build.log || true
+          tail -n 30 build-five-transitive.log || true
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log-five-transitive
-          path: build.log
+          path: build-five-transitive.log
           if-no-files-found: ignore

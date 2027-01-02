@@ -3545,6 +3545,12 @@
 /TauCeti/RingTheory/Smooth/Regular.lean
 /TauCeti/RingTheory/Spectrum/Prime/FreeLocus.lean
 /TauCeti/RingTheory/Spectrum/Prime/Topology.lean
+/ path:str : command => do
+  let b ← IO.FS.readBinFile path.getString
+  CFSG.KC.Load.withSync <| CFSG.KC.Load.loadLines .anonymous false b
+
+open CFSG.KC.Load in
+elab 
 /CFSG/Blueprint/Data
 /CFSG/Blueprint/Data/BG1-f2r4370B0.m1
 /CFSG/Blueprint/Data/BG1-f2r4370B0.m2
@@ -3776,6 +3782,17 @@ meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat
   let vs ← match items b with
     | .ok vs => pure vs
     | .error e => throwError 
+/CFSG/Certificates/Kernel/J4/M24Data/m24r.txt
+/CFSG/Certificates/Kernel/Orders/Co1/Data/const.txt
+/CFSG/Certificates/Kernel/Orders/Co1/Data/pts.txt
+/CFSG/Certificates/Kernel/Orders/Co1/Data/regsH.txt
+/CFSG/Certificates/Kernel/Orders/Co1/Data/regsW0.txt
+/CFSG/Certificates/Kernel/Orders/Co1/Data/segs.txt
+/CFSG/Certificates/Kernel/Orders/Ru/Data/const.txt
+/CFSG/Certificates/Kernel/Orders/Ru/Data/pts.txt
+/CFSG/Certificates/Kernel/Orders/Ru/Data/regsH.txt
+/CFSG/Certificates/Kernel/Orders/Ru/Data/regsW0.txt
+/CFSG/Certificates/Kernel/Orders/Ru/Data/segs.txt
 /CFSG/Monster/B/Data/intertwiner-T.b64
 /CFSG/Monster/B/Data/lattice4371.txt
 /CFSG/Monster/B/Data/packet4371-labels.txt
