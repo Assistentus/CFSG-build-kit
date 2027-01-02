@@ -38,5 +38,10 @@ Used `LEAN_NUM_THREADS=1` in a scope `MemoryMax=24G / MemorySwapMax=40G` with a 
 Pack `restore-gap` (201 targets, 3147-module closure): locally **201/201** `.olean` under
 Lean v4.36.0, peak ~10 GB RAM, no OOM (198 from a thin workspace, 3 rebuilt from the CFSG root
 because of the `#load_decls` cwd gotcha, see `docs/BUILD_NOTES.md` §8).
-With this, every module of CFSG is obtainable under the server pin: the rest from the
-published cache, these 201 from source.
+The 201 are only the **direct** TauCeti importers that fail. A full local restore
+(`lake build +CFSG.Certified.Classification` with the Lake artifact cache enabled, 2027-01-01/02)
+shows that Lake also **compiles from source roughly half of the transitive closure** (6k+ of the
+first 13.6k modules traversed; 48k jobs discovered and counting) because the stale TauCeti traces
+propagate through import hashes. So a complete from-source-capable environment is needed, not
+just the 201. Heavy `Certificates.Kernel.LyFiveL1.*` modules exceed 10 GB with 4 parallel jobs;
+use `MemoryMax=16G` + swap and `LEAN_NUM_THREADS=2` (see `docs/BUILD_NOTES.md` §8).
