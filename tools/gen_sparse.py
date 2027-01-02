@@ -4,7 +4,7 @@
 The list contains: Lake root files, sources of every module in the import closure of the pack
 (targets, plus every `precompileModules` library they touch — Lake builds those as a whole), and
 the data files those sources refer to (`include_str`, `include_str_chunks`, `include_bytes`,
-`#kc_*`, `readFile` — relative to the module; `#load_decls` — relative to the package root, i.e. cwd) — otherwise Lake fails with "no such file".
+`readFile` — relative to the module; `#kc_*` and `#load_decls` — relative to the package root, i.e. cwd) — otherwise Lake fails with "no such file".
 
 Usage: python3 tools/gen_sparse.py <pack> --cfsg-root <full CFSG checkout>
 """
@@ -19,9 +19,9 @@ import g_closure  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_RE = re.compile(   # paths relative to the module's directory
-    r"(?:include_str_chunks|include_str|include_bytes|readFile)\s+((?:\"[^\"]+\"\s*)+)|"
-    r"#kc_[A-Za-z_]+\s+((?:#[A-Za-z_]+\s+)*(?:\"[^\"]+\"\s*)+)")
-LOAD_RE = re.compile(r"#load_decls\s+(\"[^\"]+\")")   # relative to the process cwd = package root
+    r"(?:include_str_chunks|include_str|include_bytes|readFile)\s+((?:\"[^\"]+\"\s*)+)")
+ROOT_RE = re.compile(   # paths relative to the package root (= process cwd): `#load_decls` and any `#kc_*` line
+    r"^\s*(?:#load_decls|#kc_[A-Za-z0-9_]+)\b[^\"]*?((?:\"[^\"]+\"\s*)+)", re.M)
 STR_RE = re.compile(r"\"([^\"]+)\"")
 
 
@@ -38,8 +38,9 @@ def data_files(src_dir: str, mods) -> set[str]:
             for mm in DATA_RE.finditer(text):
                 for s in STR_RE.findall(mm.group(0)):
                     out.add(os.path.relpath(os.path.normpath(os.path.join(d, s)), src_dir))
-            for mm in LOAD_RE.finditer(text):
-                out.add(os.path.normpath(STR_RE.findall(mm.group(0))[0]))
+            for mm in ROOT_RE.finditer(text):
+                for q in STR_RE.findall(mm.group(1)):
+                    out.add(os.path.normpath(q))
     return out
 
 

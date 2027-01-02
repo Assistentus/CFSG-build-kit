@@ -18,7 +18,8 @@ def _cfsg(tmp_path):
         encoding="utf-8")
     (root / "CFSG.lean").write_text("import CFSG.A.Top\n", encoding="utf-8")
     (root / "CFSG" / "A" / "Top.lean").write_text(
-        'module\nimport CFSG.Data.Tab\nimport Certificates.Data.Native.Y\n#load_decls "CFSG/A/top.txt"\n', encoding="utf-8")
+        'module\nimport CFSG.Data.Tab\nimport Certificates.Data.Native.Y\n#load_decls "CFSG/A/top.txt"\n'
+        '#kc_repo #kc_items_root CFSG.KBData.T "CFSG/A/root.items" 2 7\n', encoding="utf-8")
     (root / "CFSG" / "A" / "top.txt").write_text("x\n", encoding="utf-8")
     (root / "CFSG" / "Data" / "Tab.lean").write_text(
         'def s : String := include_str "t.txt"\ndef b : ByteArray := include_bytes "t.bin"\n', encoding="utf-8")
@@ -37,14 +38,14 @@ def _run(tmp_path, root):
     slices = tmp_path / "slices"
     slices.mkdir()
     nmods, npaths = gen_sparse.generate("t", str(root), root=str(tmp_path))
-    assert (nmods, npaths) == (3, 11)  # closure 2 + 1 module of the precompiled lib
+    assert (nmods, npaths) == (3, 12)  # closure 2 + 1 module of the precompiled lib
     return (slices / "sparse_t.txt").read_text().splitlines()
 
 
 def test_sparse_list_contents(tmp_path):
     lines = _run(tmp_path, _cfsg(tmp_path))
     assert lines[0] == "/lakefile.toml"
-    for p in ("/CFSG.lean", "/CFSG/A/Top.lean", "/CFSG/Data/Tab.lean", "/CFSG/A/top.txt",
+    for p in ("/CFSG.lean", "/CFSG/A/Top.lean", "/CFSG/Data/Tab.lean", "/CFSG/A/top.txt", "/CFSG/A/root.items",
               "/CFSG/Data/t.txt", "/CFSG/Data/t.bin",
               "/Certificates/Data/Native/Y.lean", "/Certificates/Data/Native/y.txt"):
         assert p in lines, p

@@ -3545,12 +3545,6 @@
 /TauCeti/RingTheory/Smooth/Regular.lean
 /TauCeti/RingTheory/Spectrum/Prime/FreeLocus.lean
 /TauCeti/RingTheory/Spectrum/Prime/Topology.lean
-/ path:str : command => do
-  let b ← IO.FS.readBinFile path.getString
-  CFSG.KC.Load.withSync <| CFSG.KC.Load.loadLines .anonymous false b
-
-open CFSG.KC.Load in
-elab 
 /CFSG/Blueprint/Data
 /CFSG/Blueprint/Data/BG1-f2r4370B0.m1
 /CFSG/Blueprint/Data/BG1-f2r4370B0.m2
@@ -3590,46 +3584,26 @@ elab
 /CFSG/Blueprint/Data/SuzG1-f3r64B0.m2
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m1
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m2
-/CFSG/Certificates/Kernel/Bounds/ nm:ident 
-/CFSG/Certificates/Kernel/Bounds/ nm:ident path:str logRecs:num logStride:num mask:num size:num hash:num :
-    command => do
-  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
-  let F := nm.getId
-  let lr := logRecs.getNat
-  let ls := logStride.getNat
-  let leafBytes := (1 <<< (lr + ls)) / 8
-  let nLeaves := (b.size + leafBytes - 1) / leafBytes
-  withSync do
-    for j in [0:nLeaves] do
-      let lo := j * leafBytes
-      let hi := min b.size (lo + leafBytes)
-      addDef (F ++ Name.mkSimple s!
-/CFSG/Certificates/Kernel/Bounds/ nm:ident path:str per:num size:num hash:num : command => do
-  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
-  let L := nm.getId
-  let its := items b
-  let per := per.getNat
-  let listT := mkApp (mkConst ``List [Level.zero]) natT
-  withSync do
-    let nk := (its.size + per - 1) / per
-    for k in [0:nk] do
-      let mut e := mkApp (mkConst ``List.nil [Level.zero]) natT
-      let top := min its.size ((k + 1) * per)
-      for jj in [0:top - k * per] do
-        let j := top - 1 - jj
-        let (lo, hi) := its[j]!
-        e := mkApp3 (mkConst ``List.cons [Level.zero]) natT (lit (natLE b lo hi)) e
-      addDef (L ++ Name.mkSimple s!
-/CFSG/Certificates/Kernel/Bounds/ nm:ident path:str size:num hash:num : command => do
-  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
-  let F := nm.getId
-  let its := items b
-  withSync do
-    for j in [0:its.size] do
-      let (lo, hi) := its[j]!
-      addDef (F ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.R.items
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.S.items
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.R.items
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.S.items
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.meta
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.R.items
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.S.items
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.meta
 /CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.D.bin
 /CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.F.bin
@@ -3694,100 +3668,46 @@ elab
 /CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.Wd.items
 /CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.D.bin
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.F.bin
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.R.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.S.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.D.bin
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.F.bin
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.R.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.S.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.meta
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.D.bin
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.F.bin
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.R.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.S.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.Wd2.items
 /CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.meta
-/CFSG/Certificates/Kernel/Common/ f:ident lo:num hi:num : command => do
-  let F ← liftCoreM <| realizeGlobalConstNoOverload f
-  let boolE := mkConst ``Bool
-  liftCoreM <| withOptions (Elab.async.set · false) do
-    for k in [lo.getNat:hi.getNat] do
-      let ty := mkApp3 (mkConst ``Eq [1]) boolE (mkApp (mkConst F) (mkRawNatLit k))
-        (mkConst ``Bool.true)
-      CFSG.KC.addThmDecl <|
-        { name := F.appendAfter s!
-/CFSG/Certificates/Kernel/Common/ nm:ident p:term:max n:num pre:ident step:num : command => do
-  let natT := mkConst ``Nat
-  liftTermElabM do
-    let P ← Term.elabTerm p (some (mkForall `k .default natT (mkSort .zero)))
-    Term.synthesizeSyntheticMVarsNoPostponing
-    let P ← instantiateMVars P
-    if P.hasMVar || P.hasFVar then throwError 
-/CFSG/Certificates/Kernel/Common/ paths:str* : command => do
-  let root ← CFSG.KC.Load.dataRoot
-  for p in paths do
-    let b ← IO.FS.readBinFile (root / p.getString)
-    logInfo m!
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident base:ident n:num : command => do
-  let n := n.getNat
-  let d := max 1 (Nat.log2 (2 * n - 1))
-  let F := pre.getId ++ id.getId
-  let B := pre.getId ++ base.getId
-  let leaf := fun k => constFn (if k < n then mkConst (B.appendAfter s!
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident base:ident n:num : command => do
-  let n := n.getNat
-  let d := max 1 (Nat.log2 (2 * n - 1))
-  let F := pre.getId ++ id.getId
-  let B := pre.getId ++ base.getId
-  let leaf := fun k => if k < n then mkConst (B.appendAfter s!
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str lb:num size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  let F := pre.getId ++ id.getId
-  let leafBytes := lb.getNat
-  let nLeaves := (b.size + leafBytes - 1) / leafBytes
-  let h := Nat.log2 (2 * nLeaves - 1)
-  let leafName := fun k => if k < nLeaves then F ++ Name.mkSimple s!
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  let F := pre.getId ++ id.getId
-  let cb := natBinChunk
-  if b.size ≤ cb then
-    withSync <| addDef F natE (mkRawNatLit (natLE b 0 b.size)) true
-  else
-    let n := (b.size + cb - 1) / cb
-    let leaf := fun k => F ++ Name.mkSimple s!
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync <| addDef (pre.getId ++ id.getId) listNatE
-    (mkNatList ((decimalLines b).toArray.map mkRawNatLit)) true
-
-open CFSG.KC.Load in
-elab 
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync do
-    for (v, k) in (decimalLines b).zipIdx do
-      addDef (pre.getId ++ id.getId ++ Name.mkSimple s!
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident src:(str <|> (
-/CFSG/Certificates/Kernel/Common/ pre:ident id:ident w:ident n:num : command => do
-  let n := n.getNat
-  let h := Nat.log2 (2 * n - 1)
-  let W := pre.getId ++ w.getId
-  let leafs := (Array.range (1 <<< h)).map fun k =>
-    if k < n then mkConst (W.appendAfter s!
-/CFSG/Certificates/Kernel/Common/ pre:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync <| loadLines pre.getId false b
-
-open CFSG.KC.Load in
-elab 
-/CFSG/Certificates/Kernel/Common/ pre:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync <| loadLines pre.getId true b
-
-meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat) :=
-  if s.getNumArgs == 5 && s[0].isToken 
-/CFSG/Certificates/Kernel/Common/ pre:ident path:str size:num hash:num es:kcNatItem* : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  let vs ← match items b with
-    | .ok vs => pure vs
-    | .error e => throwError 
+/CFSG/Certificates/Kernel/Co1/Data/B/const.items
+/CFSG/Certificates/Kernel/Fi24/Data/data/B/const.txt
 /CFSG/Certificates/Kernel/J4/M24Data/m24r.txt
+/CFSG/Certificates/Kernel/McL/Data/TC.items
+/CFSG/Certificates/Kernel/Orders/Co1/Checks/data/slp.txt
 /CFSG/Certificates/Kernel/Orders/Co1/Data/const.txt
 /CFSG/Certificates/Kernel/Orders/Co1/Data/pts.txt
 /CFSG/Certificates/Kernel/Orders/Co1/Data/regsH.txt
 /CFSG/Certificates/Kernel/Orders/Co1/Data/regsW0.txt
 /CFSG/Certificates/Kernel/Orders/Co1/Data/segs.txt
+/CFSG/Certificates/Kernel/Orders/Co3/Checks/data/slp.txt
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/Co3G1-f2r22B0.m1
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/Co3G1-f2r22B0.m2
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/const.items
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/pts.items
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/regsH.items
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/regsW0.items
+/CFSG/Certificates/Kernel/Orders/Co3/Data/data/segs.items
+/CFSG/Certificates/Kernel/Orders/Ru/Checks/data/slp.txt
 /CFSG/Certificates/Kernel/Orders/Ru/Data/const.txt
 /CFSG/Certificates/Kernel/Orders/Ru/Data/pts.txt
 /CFSG/Certificates/Kernel/Orders/Ru/Data/regsH.txt
@@ -3873,3 +3793,84 @@ meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat
 /Certificates/Kernel/Bounds/Suz/data/Suz_T4v.Wd.items
 /Certificates/Kernel/Bounds/Suz/data/Suz_T4v.Wd2.items
 /Certificates/Kernel/Bounds/Suz/data/Suz_T4v.meta
+/Certificates/Kernel/Fi23K/data/eqs.txt
+/Certificates/Kernel/Fi23K/data/tabs.bin
+/Certificates/Kernel/Fi23K/data/trees.bin
+/data/Fi23Alt_T2v.D.bin
+/data/Fi23Alt_T2v.F.bin
+/data/Fi23Alt_T2v.R.items
+/data/Fi23Alt_T2v.S.items
+/data/Fi23Alt_T2v.Wd.items
+/data/Fi23Alt_T2v.Wd2.items
+/data/Fi23Alt_T3v.D.bin
+/data/Fi23Alt_T3v.F.bin
+/data/Fi23Alt_T3v.R.items
+/data/Fi23Alt_T3v.S.items
+/data/Fi23Alt_T3v.Wd.items
+/data/Fi23Alt_T3v.Wd2.items
+/data/Fi23Alt_T4v.D.bin
+/data/Fi23Alt_T4v.F.bin
+/data/Fi23Alt_T4v.R.items
+/data/Fi23Alt_T4v.S.items
+/data/Fi23Alt_T4v.Wd.items
+/data/Fi23Alt_T4v.Wd2.items
+/data/Fi23Alt_T5v.D.bin
+/data/Fi23Alt_T5v.F.bin
+/data/Fi23Alt_T5v.R.items
+/data/Fi23Alt_T5v.S.items
+/data/Fi23Alt_T5v.Wd.items
+/data/Fi23Alt_T5v.Wd2.items
+/data/Fi23Alt_T6v.D.bin
+/data/Fi23Alt_T6v.F.bin
+/data/Fi23Alt_T6v.R.items
+/data/Fi23Alt_T6v.S.items
+/data/Fi23Alt_T6v.Wd.items
+/data/Fi23Alt_T6v.Wd2.items
+/data/Fi23Alt_T7v.D.bin
+/data/Fi23Alt_T7v.F.bin
+/data/Fi23Alt_T7v.R.items
+/data/Fi23Alt_T7v.S.items
+/data/Fi23Alt_T7v.Wd.items
+/data/Fi23Alt_T7v.Wd2.items
+/data/Fi23Alt_T8v.D.bin
+/data/Fi23Alt_T8v.F.bin
+/data/Fi23Alt_T8v.R.items
+/data/Fi23Alt_T8v.S.items
+/data/Fi23Alt_T8v.Wd.items
+/data/Fi23Alt_T8v.Wd2.items
+/data/Fi23_T1v.D.bin
+/data/Fi23_T1v.F.bin
+/data/Fi23_T1v.R.items
+/data/Fi23_T1v.S.items
+/data/Fi23_T1v.Wd.items
+/data/Fi23_T1v.Wd2.items
+/data/M23_T1v.D.bin
+/data/M23_T1v.F.bin
+/data/M23_T1v.R.items
+/data/M23_T1v.S.items
+/data/M23_T1v.Wd.items
+/data/M23_T1v.Wd2.items
+/data/Suz_T1v.D.bin
+/data/Suz_T1v.F.bin
+/data/Suz_T1v.R.items
+/data/Suz_T1v.S.items
+/data/Suz_T1v.Wd.items
+/data/Suz_T1v.Wd2.items
+/data/Suz_T2v.D.bin
+/data/Suz_T2v.F.bin
+/data/Suz_T2v.R.items
+/data/Suz_T2v.S.items
+/data/Suz_T2v.Wd.items
+/data/Suz_T2v.Wd2.items
+/data/Suz_T3v.D.bin
+/data/Suz_T3v.F.bin
+/data/Suz_T3v.R.items
+/data/Suz_T3v.S.items
+/data/Suz_T3v.Wd.items
+/data/Suz_T3v.Wd2.items
+/data/Suz_T4v.D.bin
+/data/Suz_T4v.F.bin
+/data/Suz_T4v.R.items
+/data/Suz_T4v.S.items
+/data/Suz_T4v.Wd.items
+/data/Suz_T4v.Wd2.items
