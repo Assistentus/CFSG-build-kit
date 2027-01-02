@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_FILES = re.compile(r"^(/lakefile\.toml|/lake-manifest\.json|/lean-toolchain|/[^/]+\.lean)$")
 # include_str "a" / "b" | include_str_chunks "a" "b" | #kc_repo #kc_dels ... "p" | readFile "p"
 DATA_RE = re.compile(
-    r"(?:include_str_chunks|include_str|readFile)\s+((?:\"[^\"]+\"\s*)+)|"
+    r"(?:include_str_chunks|include_str|include_bytes|readFile)\s+((?:\"[^\"]+\"\s*)+)|"
     r"#kc_[A-Za-z_]+\s+((?:#[A-Za-z_]+\s+)*(?:\"[^\"]+\"\s*)+)")
 STR_RE = re.compile(r"\"([^\"]+)\"")
 
@@ -30,10 +30,11 @@ def data_files(src_dir, mods):
         p = os.path.join(src_dir, m.replace(".", "/") + ".lean")
         if not os.path.isfile(p):
             continue
+        d = os.path.dirname(p)  # include_str/include_bytes/#kc_* пути относительны каталогу модуля
         with open(p, encoding="utf-8", errors="replace") as f:
             for mm in DATA_RE.finditer(f.read()):
                 for s in STR_RE.findall(mm.group(0)):
-                    out.add(s)
+                    out.add(os.path.relpath(os.path.normpath(os.path.join(d, s)), src_dir))
     return out
 
 

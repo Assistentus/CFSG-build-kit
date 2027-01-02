@@ -3545,129 +3545,7 @@
 /TauCeti/RingTheory/Smooth/Regular.lean
 /TauCeti/RingTheory/Spectrum/Prime/FreeLocus.lean
 /TauCeti/RingTheory/Spectrum/Prime/Topology.lean
-/ f:ident lo:num hi:num : command => do
-  let F ← liftCoreM <| realizeGlobalConstNoOverload f
-  let boolE := mkConst ``Bool
-  liftCoreM <| withOptions (Elab.async.set · false) do
-    for k in [lo.getNat:hi.getNat] do
-      let ty := mkApp3 (mkConst ``Eq [1]) boolE (mkApp (mkConst F) (mkRawNatLit k))
-        (mkConst ``Bool.true)
-      CFSG.KC.addThmDecl <|
-        { name := F.appendAfter s!
-/ nm:ident 
-/ nm:ident p:term:max n:num pre:ident step:num : command => do
-  let natT := mkConst ``Nat
-  liftTermElabM do
-    let P ← Term.elabTerm p (some (mkForall `k .default natT (mkSort .zero)))
-    Term.synthesizeSyntheticMVarsNoPostponing
-    let P ← instantiateMVars P
-    if P.hasMVar || P.hasFVar then throwError 
-/ nm:ident path:str logRecs:num logStride:num mask:num size:num hash:num :
-    command => do
-  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
-  let F := nm.getId
-  let lr := logRecs.getNat
-  let ls := logStride.getNat
-  let leafBytes := (1 <<< (lr + ls)) / 8
-  let nLeaves := (b.size + leafBytes - 1) / leafBytes
-  withSync do
-    for j in [0:nLeaves] do
-      let lo := j * leafBytes
-      let hi := min b.size (lo + leafBytes)
-      addDef (F ++ Name.mkSimple s!
-/ nm:ident path:str per:num size:num hash:num : command => do
-  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
-  let L := nm.getId
-  let its := items b
-  let per := per.getNat
-  let listT := mkApp (mkConst ``List [Level.zero]) natT
-  withSync do
-    let nk := (its.size + per - 1) / per
-    for k in [0:nk] do
-      let mut e := mkApp (mkConst ``List.nil [Level.zero]) natT
-      let top := min its.size ((k + 1) * per)
-      for jj in [0:top - k * per] do
-        let j := top - 1 - jj
-        let (lo, hi) := its[j]!
-        e := mkApp3 (mkConst ``List.cons [Level.zero]) natT (lit (natLE b lo hi)) e
-      addDef (L ++ Name.mkSimple s!
-/ nm:ident path:str size:num hash:num : command => do
-  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
-  let F := nm.getId
-  let its := items b
-  withSync do
-    for j in [0:its.size] do
-      let (lo, hi) := its[j]!
-      addDef (F ++ Name.mkSimple s!
-/ paths:str* : command => do
-  let root ← CFSG.KC.Load.dataRoot
-  for p in paths do
-    let b ← IO.FS.readBinFile (root / p.getString)
-    logInfo m!
-/ pre:ident id:ident base:ident n:num : command => do
-  let n := n.getNat
-  let d := max 1 (Nat.log2 (2 * n - 1))
-  let F := pre.getId ++ id.getId
-  let B := pre.getId ++ base.getId
-  let leaf := fun k => constFn (if k < n then mkConst (B.appendAfter s!
-/ pre:ident id:ident base:ident n:num : command => do
-  let n := n.getNat
-  let d := max 1 (Nat.log2 (2 * n - 1))
-  let F := pre.getId ++ id.getId
-  let B := pre.getId ++ base.getId
-  let leaf := fun k => if k < n then mkConst (B.appendAfter s!
-/ pre:ident id:ident path:str lb:num size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  let F := pre.getId ++ id.getId
-  let leafBytes := lb.getNat
-  let nLeaves := (b.size + leafBytes - 1) / leafBytes
-  let h := Nat.log2 (2 * nLeaves - 1)
-  let leafName := fun k => if k < nLeaves then F ++ Name.mkSimple s!
-/ pre:ident id:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  let F := pre.getId ++ id.getId
-  let cb := natBinChunk
-  if b.size ≤ cb then
-    withSync <| addDef F natE (mkRawNatLit (natLE b 0 b.size)) true
-  else
-    let n := (b.size + cb - 1) / cb
-    let leaf := fun k => F ++ Name.mkSimple s!
-/ pre:ident id:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync <| addDef (pre.getId ++ id.getId) listNatE
-    (mkNatList ((decimalLines b).toArray.map mkRawNatLit)) true
-
-open CFSG.KC.Load in
-elab 
-/ pre:ident id:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync do
-    for (v, k) in (decimalLines b).zipIdx do
-      addDef (pre.getId ++ id.getId ++ Name.mkSimple s!
-/ pre:ident id:ident src:(str <|> (
-/ pre:ident id:ident w:ident n:num : command => do
-  let n := n.getNat
-  let h := Nat.log2 (2 * n - 1)
-  let W := pre.getId ++ w.getId
-  let leafs := (Array.range (1 <<< h)).map fun k =>
-    if k < n then mkConst (W.appendAfter s!
-/ pre:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync <| loadLines pre.getId false b
-
-open CFSG.KC.Load in
-elab 
-/ pre:ident path:str size:num hash:num : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  withSync <| loadLines pre.getId true b
-
-meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat) :=
-  if s.getNumArgs == 5 && s[0].isToken 
-/ pre:ident path:str size:num hash:num es:kcNatItem* : command => do
-  let b ← readPinned path.getString size.getNat hash.getNat
-  let vs ← match items b with
-    | .ok vs => pure vs
-    | .error e => throwError 
+/CFSG/Blueprint/Data
 /CFSG/Blueprint/Data/BG1-f2r4370B0.m1
 /CFSG/Blueprint/Data/BG1-f2r4370B0.m2
 /CFSG/Blueprint/Data/Co1G1-f2r24B0.m1
@@ -3706,10 +3584,206 @@ meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat
 /CFSG/Blueprint/Data/SuzG1-f3r64B0.m2
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m1
 /CFSG/Blueprint/Data/ThG1-f2r248B0.m2
+/CFSG/Certificates/Kernel/Bounds/ nm:ident 
+/CFSG/Certificates/Kernel/Bounds/ nm:ident path:str logRecs:num logStride:num mask:num size:num hash:num :
+    command => do
+  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
+  let F := nm.getId
+  let lr := logRecs.getNat
+  let ls := logStride.getNat
+  let leafBytes := (1 <<< (lr + ls)) / 8
+  let nLeaves := (b.size + leafBytes - 1) / leafBytes
+  withSync do
+    for j in [0:nLeaves] do
+      let lo := j * leafBytes
+      let hi := min b.size (lo + leafBytes)
+      addDef (F ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Bounds/ nm:ident path:str per:num size:num hash:num : command => do
+  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
+  let L := nm.getId
+  let its := items b
+  let per := per.getNat
+  let listT := mkApp (mkConst ``List [Level.zero]) natT
+  withSync do
+    let nk := (its.size + per - 1) / per
+    for k in [0:nk] do
+      let mut e := mkApp (mkConst ``List.nil [Level.zero]) natT
+      let top := min its.size ((k + 1) * per)
+      for jj in [0:top - k * per] do
+        let j := top - 1 - jj
+        let (lo, hi) := its[j]!
+        e := mkApp3 (mkConst ``List.cons [Level.zero]) natT (lit (natLE b lo hi)) e
+      addDef (L ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Bounds/ nm:ident path:str size:num hash:num : command => do
+  let b ← CFSG.KC.Load.readPinned path.getString size.getNat hash.getNat
+  let F := nm.getId
+  let its := items b
+  withSync do
+    for j in [0:its.size] do
+      let (lo, hi) := its[j]!
+      addDef (F ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Bounds/Co3/data/Co3_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T2v.meta
+/CFSG/Certificates/Kernel/Bounds/Co3Alt/data/Co3Alt_T3v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23/data/Fi23_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T2v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T3v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T4v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T5v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T6v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T7v.meta
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.D.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.F.bin
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.R.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.S.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/Fi23Alt/data/Fi23Alt_T8v.meta
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.D.bin
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.F.bin
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.R.items
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.S.items
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.Wd.items
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.Wd2.items
+/CFSG/Certificates/Kernel/Bounds/M23/data/M23_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T1v.meta
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T2v.meta
+/CFSG/Certificates/Kernel/Bounds/ON/data/ON_T3v.meta
+/CFSG/Certificates/Kernel/Common/ f:ident lo:num hi:num : command => do
+  let F ← liftCoreM <| realizeGlobalConstNoOverload f
+  let boolE := mkConst ``Bool
+  liftCoreM <| withOptions (Elab.async.set · false) do
+    for k in [lo.getNat:hi.getNat] do
+      let ty := mkApp3 (mkConst ``Eq [1]) boolE (mkApp (mkConst F) (mkRawNatLit k))
+        (mkConst ``Bool.true)
+      CFSG.KC.addThmDecl <|
+        { name := F.appendAfter s!
+/CFSG/Certificates/Kernel/Common/ nm:ident p:term:max n:num pre:ident step:num : command => do
+  let natT := mkConst ``Nat
+  liftTermElabM do
+    let P ← Term.elabTerm p (some (mkForall `k .default natT (mkSort .zero)))
+    Term.synthesizeSyntheticMVarsNoPostponing
+    let P ← instantiateMVars P
+    if P.hasMVar || P.hasFVar then throwError 
+/CFSG/Certificates/Kernel/Common/ paths:str* : command => do
+  let root ← CFSG.KC.Load.dataRoot
+  for p in paths do
+    let b ← IO.FS.readBinFile (root / p.getString)
+    logInfo m!
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident base:ident n:num : command => do
+  let n := n.getNat
+  let d := max 1 (Nat.log2 (2 * n - 1))
+  let F := pre.getId ++ id.getId
+  let B := pre.getId ++ base.getId
+  let leaf := fun k => constFn (if k < n then mkConst (B.appendAfter s!
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident base:ident n:num : command => do
+  let n := n.getNat
+  let d := max 1 (Nat.log2 (2 * n - 1))
+  let F := pre.getId ++ id.getId
+  let B := pre.getId ++ base.getId
+  let leaf := fun k => if k < n then mkConst (B.appendAfter s!
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str lb:num size:num hash:num : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  let F := pre.getId ++ id.getId
+  let leafBytes := lb.getNat
+  let nLeaves := (b.size + leafBytes - 1) / leafBytes
+  let h := Nat.log2 (2 * nLeaves - 1)
+  let leafName := fun k => if k < nLeaves then F ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str size:num hash:num : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  let F := pre.getId ++ id.getId
+  let cb := natBinChunk
+  if b.size ≤ cb then
+    withSync <| addDef F natE (mkRawNatLit (natLE b 0 b.size)) true
+  else
+    let n := (b.size + cb - 1) / cb
+    let leaf := fun k => F ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str size:num hash:num : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  withSync <| addDef (pre.getId ++ id.getId) listNatE
+    (mkNatList ((decimalLines b).toArray.map mkRawNatLit)) true
+
+open CFSG.KC.Load in
+elab 
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident path:str size:num hash:num : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  withSync do
+    for (v, k) in (decimalLines b).zipIdx do
+      addDef (pre.getId ++ id.getId ++ Name.mkSimple s!
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident src:(str <|> (
+/CFSG/Certificates/Kernel/Common/ pre:ident id:ident w:ident n:num : command => do
+  let n := n.getNat
+  let h := Nat.log2 (2 * n - 1)
+  let W := pre.getId ++ w.getId
+  let leafs := (Array.range (1 <<< h)).map fun k =>
+    if k < n then mkConst (W.appendAfter s!
+/CFSG/Certificates/Kernel/Common/ pre:ident path:str size:num hash:num : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  withSync <| loadLines pre.getId false b
+
+open CFSG.KC.Load in
+elab 
+/CFSG/Certificates/Kernel/Common/ pre:ident path:str size:num hash:num : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  withSync <| loadLines pre.getId true b
+
+meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat) :=
+  if s.getNumArgs == 5 && s[0].isToken 
+/CFSG/Certificates/Kernel/Common/ pre:ident path:str size:num hash:num es:kcNatItem* : command => do
+  let b ← readPinned path.getString size.getNat hash.getNat
+  let vs ← match items b with
+    | .ok vs => pure vs
+    | .error e => throwError 
 /CFSG/Monster/B/Data/intertwiner-T.b64
 /CFSG/Monster/B/Data/lattice4371.txt
 /CFSG/Monster/B/Data/packet4371-labels.txt
 /CFSG/Monster/B/Data/packet4371-rows.txt
+/CFSG/Sporadic/Bridge/J4Conj.txt
+/CFSG/Sporadic/Bridge/J4ConjInv.txt
+/CFSG/Sporadic/Bridge/J4Images.txt
+/CFSG/Sporadic/Bridge/J4Std.txt
 /CFSG/YGroups/Data/b433.cert
 /CFSG/YGroups/Data/y233C-chain.txt
 /CFSG/YGroups/Data/y233F-chain.txt
@@ -3725,37 +3799,60 @@ meta partial def CFSG.KC.Load.partsOf (s : Syntax) : Array (String × Nat × Nat
 /CFSG/YGroups/Data/y432-perm.txt
 /CFSG/YGroups/Data/y432C-chain.txt
 /CFSG/YGroups/Data/y432F-chain.txt
-/Co2Cover3.tree
-/Co3Max8Cover3.tree
-/Data
-/Fi23Cover3.tree
-/Fi23GPLImages.txt
-/Fi23GPLSurj.txt
-/HNImages.txt
-/HNSurj.txt
-/J2Strong.txt
-/J4Conj.txt
-/J4ConjInv.txt
-/J4Images.txt
-/J4Std.txt
-/LyCover3.tree
-/ONGPLImages.txt
-/ONGPLSurj.txt
-/SurjDCo1Images.txt
-/SurjDCo1Surj.txt
-/SurjDCo3Images.txt
-/SurjDCo3Surj.txt
-/SurjDRuImages.txt
-/SurjDRuSurj.txt
-/SuzGPLImages.txt
-/SuzGPLSurj.txt
-/ThCover3.tree
-/ly-fixed-indices.txt
-/ly-fixed-perm-0.txt
-/ly-fixed-perm-1.txt
-/ly-form-digits.txt
-/ly-involution-conjugators.txt
-/ly-root-digits.txt
-/ly-seed-word-0.txt
-/ly-seed-word-1.txt
-/ly-strong-words.txt
+/Certificates/Data/CFSGNative/Bridge/Fi23GPLImages.txt
+/Certificates/Data/CFSGNative/Bridge/Fi23GPLSurj.txt
+/Certificates/Data/CFSGNative/Bridge/HNImages.txt
+/Certificates/Data/CFSGNative/Bridge/HNSurj.txt
+/Certificates/Data/CFSGNative/Bridge/ONGPLImages.txt
+/Certificates/Data/CFSGNative/Bridge/ONGPLSurj.txt
+/Certificates/Data/CFSGNative/Bridge/SurjDCo1Images.txt
+/Certificates/Data/CFSGNative/Bridge/SurjDCo1Surj.txt
+/Certificates/Data/CFSGNative/Bridge/SurjDCo3Images.txt
+/Certificates/Data/CFSGNative/Bridge/SurjDCo3Surj.txt
+/Certificates/Data/CFSGNative/Bridge/SurjDRuImages.txt
+/Certificates/Data/CFSGNative/Bridge/SurjDRuSurj.txt
+/Certificates/Data/CFSGNative/Bridge/SuzGPLImages.txt
+/Certificates/Data/CFSGNative/Bridge/SuzGPLSurj.txt
+/Certificates/Data/CFSGNative/ComponentPrimary/Co2Cover3.tree
+/Certificates/Data/CFSGNative/ComponentPrimary/Co3Max8Cover3.tree
+/Certificates/Data/CFSGNative/ComponentPrimary/Fi23Cover3.tree
+/Certificates/Data/CFSGNative/ComponentPrimary/LyCover3.tree
+/Certificates/Data/CFSGNative/ComponentPrimary/ThCover3.tree
+/Certificates/Data/CFSGNative/LySchreier/ly-fixed-indices.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-fixed-perm-0.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-fixed-perm-1.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-form-digits.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-involution-conjugators.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-root-digits.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-seed-word-0.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-seed-word-1.txt
+/Certificates/Data/CFSGNative/LySchreier/ly-strong-words.txt
+/Certificates/Data/CFSGNative/PairSchreier/J2Strong.txt
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.D.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.F.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.R.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.S.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.Wd.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.Wd2.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T1v.meta
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.D.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.F.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.R.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.S.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.Wd.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.Wd2.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T2v.meta
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.D.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.F.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.R.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.S.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.Wd.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.Wd2.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T3v.meta
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.D.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.F.bin
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.R.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.S.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.Wd.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.Wd2.items
+/Certificates/Kernel/Bounds/Suz/data/Suz_T4v.meta
